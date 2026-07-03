@@ -238,14 +238,4 @@ These limitations are deliberately explicit so the repository remains credible i
 - Load shedding, SLO alerts and failure injection
 - Benchmark regression gates
 
-## CV description after completing the roadmap
 
-**InferX — Secure C++23 AI Inference Platform**  
-*C++23, ONNX, gRPC, CMake, Docker, Kubernetes, Terraform, GitHub Actions*
-
-- Engineered a C++23 tensor and computation-graph runtime with checked memory handling, model validation and optimised CPU kernels.
-- Built tenant-isolated model serving with cryptographic API keys, rate limiting, bounded concurrency, structured audit logs and Prometheus metrics.
-- Automated GCC/Clang builds, tests, CodeQL, sanitizers, fuzzing, dependency review, container scanning, SBOM generation, image signing and provenance.
-- Packaged the service as a hardened non-root container with Kubernetes, Helm and Terraform deployment assets.
-
-Add performance numbers only after measuring them on your own hardware.
