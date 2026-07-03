@@ -1,0 +1,25 @@
+name: Fuzz Smoke Test
+
+on:
+  pull_request:
+  schedule:
+    - cron: '9 4 * * 2'
+
+permissions:
+  contents: read
+
+jobs:
+  model-parser-fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libssl-dev clang
+      - name: Configure instrumented fuzzer
+        env: { CC: clang, CXX: clang++ }
+        run: >-
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          -DINFERX_BUILD_APPS=OFF -DINFERX_BUILD_BENCHMARKS=OFF
+          -DINFERX_BUILD_TESTS=OFF -DINFERX_ENABLE_FUZZING=ON
+      - run: cmake --build build --target inferx-model-loader-fuzzer --parallel 2
+      - name: Run bounded fuzz session
+        run: ./build/inferx-model-loader-fuzzer fuzz/corpus -max_total_time=30 -rss_limit_mb=1024

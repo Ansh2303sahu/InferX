@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inferx
+description: Production-style deployment chart for the InferX C++23 inference service
+version: 0.1.0
+appVersion: "0.1.0"
+type: application

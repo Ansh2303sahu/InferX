@@ -1,0 +1,9 @@
+/build/
+/.cache/
+/.idea/
+/.vscode/
+compile_commands.json
+*.log
+*.profraw
+*.profdata
+.DS_Store

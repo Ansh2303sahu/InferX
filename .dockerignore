@@ -1,0 +1,6 @@
+build
+.git
+.github
+*.zip
+*.log
+.DS_Store

@@ -1,0 +1,22 @@
+services:
+  inferx:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: inferx:local
+    environment:
+      INFERX_TENANT_ID: demo-tenant
+      INFERX_API_KEY: ${INFERX_API_KEY:-0123456789abcdef0123456789abcdef}
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    cpus: 2.0
+    restart: unless-stopped

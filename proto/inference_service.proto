@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package inferx.v1;
+
+service InferenceService {
+  rpc Predict(PredictRequest) returns (PredictResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc ModelInfo(ModelInfoRequest) returns (ModelInfoResponse);
+}
+
+message Tensor {
+  repeated uint64 shape = 1;
+  string data_type = 2;
+  bytes data = 3;
+}
+
+message PredictRequest {
+  string tenant_id = 1;
+  string model_name = 2;
+  map<string, Tensor> inputs = 3;
+}
+
+message PredictResponse {
+  string request_id = 1;
+  string model_version = 2;
+  map<string, Tensor> outputs = 3;
+  uint64 latency_ns = 4;
+}
+
+message HealthRequest {}
+message HealthResponse { string status = 1; }
+message ModelInfoRequest { string tenant_id = 1; string model_name = 2; }
+message ModelInfoResponse { string version = 1; string source_digest = 2; }
