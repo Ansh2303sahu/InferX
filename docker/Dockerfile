@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM ubuntu:24.04 AS builder
+FROM ubuntu:25.10 AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -11,7 +11,7 @@ COPY . .
 RUN cmake --preset release \
     && cmake --build --preset release --target inferx-server inferx-cli inferx-model-inspector
 
-FROM ubuntu:24.04 AS runtime
+FROM ubuntu:25.10 AS runtime
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends libssl3 ca-certificates curl \
     && rm -rf /var/lib/apt/lists/* \
